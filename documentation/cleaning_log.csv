@@ -1,0 +1,16 @@
+check_or_action,result
+Original rows,101766
+Original columns,50
+Original missing values,374017
+Question marks converted to missing values,Yes
+Text columns standardized,Yes
+Numeric columns converted,Yes
+Exact duplicate rows found,0
+Exact duplicate rows removed,0
+Duplicate encounter IDs,0
+Missing encounter IDs,0
+Missing patient IDs,0
+New readmission target created,Yes
+Final rows,101766
+Final columns,52
+Final missing values,374017

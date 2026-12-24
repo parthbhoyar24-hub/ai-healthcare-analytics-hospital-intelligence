@@ -1,0 +1,4 @@
+test,test_statistic,p_value,effect_size,conclusion
+Mann-Whitney U: Previous inpatient visits,622296617.0,0.0,Not calculated,Statistically significant difference
+Mann-Whitney U: Hospital stay,560893881.0,2.689648414149974e-59,Not calculated,Statistically significant difference
+Chi-square: Age group and readmission,116.60891071617705,6.5979228098776415e-21,0.03385045549510897,Statistically significant association; small effect

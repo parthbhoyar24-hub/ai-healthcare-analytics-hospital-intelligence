@@ -1,0 +1,11 @@
+check_name,result,status,explanation
+Row count preserved,"Raw: 101766, Cleaned: 101766",PASS,The cleaning process should not unexpectedly remove valid records.
+Original columns preserved,True,PASS,All original columns should remain in the cleaned dataset.
+New analytical columns created,True,PASS,The readmission target and explanatory group should exist.
+Exact duplicate rows,0,PASS,Exact duplicate rows should be investigated.
+Duplicate encounter IDs,0,PASS,Each encounter should have a unique encounter ID.
+Missing encounter IDs,0,PASS,Encounter IDs are required to identify hospital encounters.
+Missing patient IDs,0,PASS,Patient IDs are required for patient-level analysis.
+Readmission target values,Only 0 and 1 found,PASS,The machine-learning target must be binary.
+Readmission target consistency,"Expected: 11357, Actual: 11357",PASS,All <30 records should be converted to target value 1.
+Missing readmission groups,0,PASS,Every readmission category should have a descriptive label.

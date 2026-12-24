@@ -1,0 +1,10 @@
+action,result
+Input file,D:\Sem 5\Main Projects\2 Ai Healthcare Analytics\data\cleaned\diabetic_data_cleaned.csv
+Original rows,101766
+Original columns,52
+Columns excluded due to excessive missingness,"weight, max_glu_serum, A1Cresult, medical_specialty, payer_code"
+Categorical columns filled with Unknown,"race, diag_1, diag_2, diag_3"
+Final rows,101766
+Final columns,47
+Remaining missing-value columns,None
+Total remaining missing values,0

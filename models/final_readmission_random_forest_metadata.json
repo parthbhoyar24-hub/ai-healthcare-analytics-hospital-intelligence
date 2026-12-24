@@ -1,0 +1,17 @@
+{
+    "model_name": "Random Forest",
+    "target": "readmission_30d",
+    "positive_class": 1,
+    "negative_class": 0,
+    "classification_threshold": 0.5,
+    "training_rows": 81613,
+    "testing_rows": 20153,
+    "patient_group_aware_split": true,
+    "roc_auc": 0.6469350143490952,
+    "pr_auc": 0.18375368666784753,
+    "f1_score": 0.2505284236288797,
+    "recall": 0.5234774523477452,
+    "precision": 0.1646680315881837,
+    "clinical_validation": false,
+    "intended_use": "Educational healthcare operational analytics only"
+}
