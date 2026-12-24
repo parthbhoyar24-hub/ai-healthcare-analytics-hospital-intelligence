@@ -1,0 +1,27 @@
+{
+    "project_name": "AI-Powered Healthcare Analytics and Hospital Operational Intelligence",
+    "data_source": "Diabetes 130-US Hospitals for Years 1999-2008",
+    "total_encounters": 101766,
+    "unique_patients": 71518,
+    "readmitted_within_30_days": 11357,
+    "readmission_rate_percentage": 11.16,
+    "average_hospital_stay_days": 4.4,
+    "highest_age_group_by_observed_rate": {
+        "age_group": "[20-30)",
+        "readmission_rate_percentage": 14.24,
+        "encounters": 1657
+    },
+    "highest_stay_group_by_observed_rate": {
+        "stay_group": "8-14 days",
+        "readmission_rate_percentage": 13.37,
+        "encounters": 15290
+    },
+    "model_limitations": [
+        "The model is not clinically validated.",
+        "The model is not intended for diagnosis or treatment.",
+        "The model has relatively low precision.",
+        "The model may generate false positives.",
+        "Results represent association, not causation."
+    ],
+    "privacy_rule": "Do not include patient IDs, encounter IDs or individual patient records."
+}

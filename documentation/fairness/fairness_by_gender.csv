@@ -1,0 +1,4 @@
+group,sample_size,actual_readmission_rate,precision,recall,false_positive_rate,false_negative_rate,true_positives,false_positives,true_negatives,false_negatives
+Female,10871,0.1064,0.1618,0.5411,0.3337,0.4589,626,3242,6472,531
+Male,9280,0.1071,0.1684,0.503,0.2981,0.497,500,2470,5816,494
+Unknown/Invalid,2,0.0,0.0,0.0,0.0,0.0,0,0,2,0

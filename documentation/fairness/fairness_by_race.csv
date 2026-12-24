@@ -1,0 +1,7 @@
+group,sample_size,actual_readmission_rate,precision,recall,false_positive_rate,false_negative_rate,true_positives,false_positives,true_negatives,false_negatives
+AfricanAmerican,3847,0.1105,0.1744,0.5412,0.3182,0.4588,230,1089,2333,195
+Asian,125,0.152,0.2105,0.4211,0.283,0.5789,8,30,76,11
+Caucasian,15089,0.1078,0.1627,0.5228,0.325,0.4772,850,4375,9088,776
+Hispanic,393,0.0789,0.1698,0.5806,0.2431,0.4194,18,88,274,13
+Other,289,0.1003,0.169,0.4138,0.2269,0.5862,12,59,201,17
+Unknown,410,0.0512,0.1013,0.381,0.1825,0.619,8,71,318,13
