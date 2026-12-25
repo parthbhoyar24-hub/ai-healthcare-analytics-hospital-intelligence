@@ -1,0 +1,4 @@
+readmission_group,encounter_count,percentage
+No Readmission,54864,53.91
+Readmitted After 30 Days,35545,34.93
+Readmitted Within 30 Days,11357,11.16

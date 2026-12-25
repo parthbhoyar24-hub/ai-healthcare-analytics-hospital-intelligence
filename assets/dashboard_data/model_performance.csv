@@ -1,0 +1,4 @@
+model,accuracy,precision,recall,f1_score,roc_auc,pr_auc
+Dummy Classifier,0.893267,0.0,0.0,0.0,0.5,0.106733
+Logistic Regression,0.641244,0.153311,0.522083,0.23702,0.630086,0.182208
+Random Forest,0.665707,0.164668,0.523477,0.250528,0.646935,0.183754
