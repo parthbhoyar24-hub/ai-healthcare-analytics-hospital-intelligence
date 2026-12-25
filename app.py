@@ -21,7 +21,6 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    /* Main page */
     .stApp {
         background-color: #f4f8fb;
         color: #123047;
@@ -31,12 +30,10 @@ st.markdown(
         background-color: #f4f8fb;
     }
 
-    /* Text */
     h1, h2, h3, h4, h5, p, label {
         color: #123047 !important;
     }
 
-    /* Header */
     .project-header {
         background: linear-gradient(135deg, #075985, #0f766e);
         padding: 24px 30px;
@@ -58,7 +55,6 @@ st.markdown(
         font-size: 1rem;
     }
 
-    /* KPI cards */
     [data-testid="stMetric"] {
         background-color: #ffffff !important;
         border: 1px solid #8ee6e6;
@@ -86,7 +82,6 @@ st.markdown(
         color: #075985 !important;
     }
 
-    /* Tabs */
     button[data-baseweb="tab"] {
         color: #075985 !important;
         font-weight: 600 !important;
@@ -97,7 +92,6 @@ st.markdown(
         border-bottom-color: #0f766e !important;
     }
 
-    /* Section headings */
     .section-heading {
         background-color: #dff7f7;
         color: #075985 !important;
@@ -109,24 +103,29 @@ st.markdown(
         font-weight: 700;
     }
 
-    /* Dataframes */
     [data-testid="stDataFrame"] {
         background-color: white;
         border-radius: 10px;
         border: 1px solid #d7e6ec;
     }
 
-    /* Alerts */
-    [data-testid="stAlert"] {
+    .operational-note {
+        background-color: #fff7ed;
+        color: #9a3412 !important;
+        border-left: 6px solid #f59e0b;
         border-radius: 10px;
+        padding: 14px 18px;
+        margin-top: 16px;
+        font-weight: 600;
     }
 
-    /* Footer */
-    .footer {
-        color: #64748b;
-        font-size: 0.85rem;
-        text-align: center;
-        padding: 15px;
+    .operational-note p {
+        color: #9a3412 !important;
+        margin: 0;
+    }
+
+    [data-testid="stAlert"] {
+        border-radius: 10px;
     }
     </style>
     """,
@@ -299,9 +298,11 @@ with overview_tab:
 # -------------------------------------------------
 with patterns_tab:
     st.markdown(
-        '<div class="section-heading">'
-        'Readmission Patterns and Patient Characteristics'
-        '</div>',
+        """
+        <div class="section-heading">
+            Readmission Patterns and Patient Characteristics
+        </div>
+        """,
         unsafe_allow_html=True
     )
 
@@ -333,9 +334,14 @@ with patterns_tab:
 
     st.line_chart(inpatient_chart)
 
-    st.warning(
-        "Rates for groups with many previous inpatient visits may be unstable "
-        "because those groups contain fewer encounters."
+    st.markdown(
+        """
+        <div class="operational-note">
+            ⚠️ Rates for groups with many previous inpatient visits may be
+            unstable because those groups contain fewer encounters.
+        </div>
+        """,
+        unsafe_allow_html=True
     )
 
 
@@ -344,9 +350,11 @@ with patterns_tab:
 # -------------------------------------------------
 with model_tab:
     st.markdown(
-        '<div class="section-heading">'
-        'Predictive Model and Responsible AI'
-        '</div>',
+        """
+        <div class="section-heading">
+            Predictive Model and Responsible AI
+        </div>
+        """,
         unsafe_allow_html=True
     )
 
@@ -416,19 +424,3 @@ with model_tab:
         - Ongoing monitoring and validation are required before real-world deployment.
         """
     )
-
-
-# -------------------------------------------------
-# Footer
-# -------------------------------------------------
-st.divider()
-
-st.markdown(
-    """
-    <div class="footer">
-        Educational healthcare analytics project |
-        Aggregated and de-identified operational data only
-    </div>
-    """,
-    unsafe_allow_html=True
-)
