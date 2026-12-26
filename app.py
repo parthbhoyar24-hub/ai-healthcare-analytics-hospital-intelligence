@@ -123,10 +123,6 @@ st.markdown(
         color: #9a3412 !important;
         margin: 0;
     }
-
-    [data-testid="stAlert"] {
-        border-radius: 10px;
-    }
     </style>
     """,
     unsafe_allow_html=True
@@ -209,40 +205,22 @@ average_stay = float(get_kpi("Average Hospital Stay (Days)"))
 
 col1, col2, col3, col4, col5 = st.columns(5)
 
-col1.metric(
-    "Total Encounters",
-    f"{total_encounters:,}"
-)
-
-col2.metric(
-    "Unique Patients",
-    f"{unique_patients:,}"
-)
-
-col3.metric(
-    "Readmitted Within 30 Days",
-    f"{readmitted_count:,}"
-)
-
-col4.metric(
-    "30-Day Readmission Rate",
-    f"{readmission_rate:.2f}%"
-)
-
-col5.metric(
-    "Average Hospital Stay",
-    f"{average_stay:.2f} days"
-)
+col1.metric("Total Encounters", f"{total_encounters:,}")
+col2.metric("Unique Patients", f"{unique_patients:,}")
+col3.metric("Readmitted Within 30 Days", f"{readmitted_count:,}")
+col4.metric("30-Day Readmission Rate", f"{readmission_rate:.2f}%")
+col5.metric("Average Hospital Stay", f"{average_stay:.2f} days")
 
 
 # -------------------------------------------------
 # Application tabs
 # -------------------------------------------------
-overview_tab, patterns_tab, model_tab = st.tabs(
+overview_tab, patterns_tab, model_tab, roi_tab = st.tabs(
     [
         "Executive Overview",
         "Readmission Patterns",
-        "Model and Responsible AI"
+        "Model and Responsible AI",
+        "ROI Calculator"
     ]
 )
 
@@ -423,4 +401,141 @@ with model_tab:
         - The model should support operational analysis, not replace clinical judgment.
         - Ongoing monitoring and validation are required before real-world deployment.
         """
+    )
+
+
+# -------------------------------------------------
+# Tab 4: ROI Calculator
+# -------------------------------------------------
+with roi_tab:
+    st.markdown(
+        """
+        <div class="section-heading">
+            Illustrative Operational ROI Calculator
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+    st.markdown(
+        """
+        This calculator provides an illustrative operational estimate.
+        It does not represent actual hospital financial results.
+        Replace the assumptions with validated institutional data before using
+        it for business decisions.
+        """
+    )
+
+    st.subheader("Enter Assumptions")
+
+    input_col1, input_col2 = st.columns(2)
+
+    with input_col1:
+        annual_encounters = st.number_input(
+            "Estimated annual encounters",
+            min_value=1,
+            value=max(1, round(total_encounters / 10)),
+            step=100
+        )
+
+        current_rate = st.number_input(
+            "Current 30-day readmission rate (%)",
+            min_value=0.0,
+            max_value=100.0,
+            value=float(readmission_rate),
+            step=0.1
+        )
+
+        expected_reduction = st.number_input(
+            "Expected reduction in readmission rate (percentage points)",
+            min_value=0.0,
+            max_value=current_rate,
+            value=1.0,
+            step=0.1
+        )
+
+    with input_col2:
+        cost_per_readmission = st.number_input(
+            "Estimated cost per readmission",
+            min_value=0.0,
+            value=5000.0,
+            step=500.0
+        )
+
+        implementation_cost = st.number_input(
+            "Estimated annual implementation cost",
+            min_value=0.0,
+            value=50000.0,
+            step=5000.0
+        )
+
+    projected_rate = max(
+        0.0,
+        current_rate - expected_reduction
+    )
+
+    current_annual_readmissions = (
+        annual_encounters * current_rate / 100
+    )
+
+    projected_annual_readmissions = (
+        annual_encounters * projected_rate / 100
+    )
+
+    avoided_readmissions = max(
+        0.0,
+        current_annual_readmissions - projected_annual_readmissions
+    )
+
+    gross_savings = (
+        avoided_readmissions * cost_per_readmission
+    )
+
+    net_benefit = gross_savings - implementation_cost
+
+    if implementation_cost > 0:
+        roi_percentage = (
+            net_benefit / implementation_cost
+        ) * 100
+    else:
+        roi_percentage = 0.0
+
+    st.subheader("Illustrative Results")
+
+    result_col1, result_col2, result_col3, result_col4 = st.columns(4)
+
+    result_col1.metric(
+        "Projected Readmission Rate",
+        f"{projected_rate:.2f}%"
+    )
+
+    result_col2.metric(
+        "Estimated Avoided Readmissions",
+        f"{avoided_readmissions:,.1f}"
+    )
+
+    result_col3.metric(
+        "Estimated Gross Savings",
+        f"{gross_savings:,.0f}"
+    )
+
+    result_col4.metric(
+        "Estimated ROI",
+        f"{roi_percentage:.2f}%"
+    )
+
+    st.metric(
+        "Estimated Net Benefit",
+        f"{net_benefit:,.0f}"
+    )
+
+    st.markdown(
+        """
+        <div class="operational-note">
+            ⚠️ ROI outputs are scenario estimates based on user-entered
+            assumptions. They are not validated financial projections and
+            should not be used without institutional cost and outcome data.
+        </div>
+        """,
+        unsafe_allow_html=True
     )
